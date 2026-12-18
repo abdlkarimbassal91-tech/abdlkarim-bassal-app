@@ -1,17 +1,16 @@
 
-const $ = s => document.querySelector(s);
+const $ = (selector) => document.querySelector(selector);
 
 const translations = {
   ar: {
-    home:"الرئيسية", about:"نبذة عني", content:"المحتوى", social:"تابعني", admin:"لوحة التحكم",
-    welcome:"أهلاً بكم في منصتي الرسمية",
+    home:"الرئيسية", about:"نبذة عني", content:"المحتوى", social:"تابعني",
+    admin:"لوحة التحكم", welcome:"أهلاً بكم في منصتي الرسمية",
     tagline:"محتوى هادف، تذكير نافع، ورسائل تصل إلى القلب.",
-    explore:"اكتشف المحتوى", follow:"تابع حساباتي",
-    aboutEyebrow:"من أنا", aboutTitle:"مرحباً، أنا عبدالكريم",
+    explore:"اكتشف المحتوى", follow:"تابع حساباتي", aboutEyebrow:"من أنا",
+    aboutTitle:"مرحباً، أنا عبدالكريم",
     aboutText:"صانع محتوى أشارك من خلال منصاتي مقاطع ورسائل وتذكيرات هادفة. يسعدني وجودك هنا، وأتمنى أن تجد في المحتوى ما ينفعك.",
-    quote:"كن سبباً في نشر الخير، ولو بكلمة طيبة.",
-    latest:"آخر الأعمال", contentTitle:"المحتوى والمنشورات",
-    updated:"منشورات مباشرة من قاعدة البيانات",
+    quote:"كن سبباً في نشر الخير، ولو بكلمة طيبة.", latest:"آخر الأعمال",
+    contentTitle:"المحتوى والمنشورات", updated:"منشورات مباشرة من قاعدة البيانات",
     empty:"لا توجد منشورات حالياً. عد لاحقاً للاطلاع على الجديد.",
     community:"مجتمعنا الرقمي", socialTitle:"تابعني على منصات التواصل",
     socialText:"اختر منصتك المفضلة وكن على تواصل معي.",
@@ -29,8 +28,7 @@ const translations = {
     security:"لا تضع كلمات مرور حساباتك الاجتماعية داخل هذا التطبيق.",
     video:"فيديو", reminder:"تذكير", post:"منشور",
     open:"فتح المحتوى", delete:"حذف", edit:"تعديل",
-    save:"حفظ التعديل", cancel:"إلغاء",
-    loading:"جارٍ تحميل المحتوى...",
+    save:"حفظ التعديل", cancel:"إلغاء", loading:"جارٍ تحميل المحتوى...",
     configMissing:"أكمل إعداد config.js وربط Supabase أولاً.",
     loginFailed:"تعذّر تسجيل الدخول. تحقق من البريد وكلمة المرور.",
     saved:"تم حفظ المنشور.", deleted:"تم حذف المنشور.",
@@ -97,9 +95,8 @@ const translations = {
     emailLabel:"Email address", passwordLabel:"Password",
     login:"Sign in", loggedIn:"Signed in", logout:"Sign out",
     postTitle:"Post title", postDesc:"Short description",
-    postUrl:"Video or post URL (optional)",
-    postType:"Content type", publish:"Add to page",
-    yourPosts:"Your posts",
+    postUrl:"Video or post URL (optional)", postType:"Content type",
+    publish:"Add to page", yourPosts:"Your posts",
     security:"Never enter your social account passwords here.",
     video:"Video", reminder:"Reminder", post:"Post",
     open:"Open content", delete:"Delete", edit:"Edit",
@@ -119,35 +116,60 @@ let editingId = null;
 let supabase = null;
 let session = null;
 
-function tr(k) {
-  return translations[lang][k] || translations.ar[k] || k;
+function tr(key) {
+  return translations[lang]?.[key] || translations.ar[key] || key;
 }
 
-function safe(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  }[c]));
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
 }
 
-function message(s, err = false) {
-  $("#authMessage").textContent = s;
-  $("#authMessage").style.color = err ? "#ffaaaa" : "#b9d6b7";
+function message(text, error = false) {
+  const element = $("#authMessage");
+  if (!element) return;
+  element.textContent = text;
+  element.style.color = error ? "#ffaaaa" : "#b9d6b7";
 }
 
-function setLang(v) {
-  lang = v;
-  document.documentElement.lang = v;
-  document.body.dir = v === "ar" ? "rtl" : "ltr";
+/* تغيير اللغة من دون حذف حقول الإدخال */
+function setLang(value) {
+  if (!translations[value]) value = "ar";
 
-  document.querySelectorAll("[data-i]").forEach(el => {
-    el.textContent = tr(el.dataset.i);
+  lang = value;
+  document.documentElement.lang = value;
+  document.body.dir = value === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i]").forEach(element => {
+    const translated = tr(element.dataset.i);
+
+    if (element.tagName === "LABEL") {
+      const textNode = Array.from(element.childNodes).find(
+        node => node.nodeType === Node.TEXT_NODE
+      );
+
+      if (textNode) {
+        textNode.textContent = translated;
+      }
+    } else {
+      element.textContent = translated;
+    }
   });
 
-  $("#postType").innerHTML =
-    `<option value="video">${tr("video")}</option>
-     <option value="reminder">${tr("reminder")}</option>
-     <option value="post">${tr("post")}</option>`;
+  const postType = $("select#postType");
+
+  if (postType) {
+    postType.innerHTML = `
+      <option value="video">${tr("video")}</option>
+      <option value="reminder">${tr("reminder")}</option>
+      <option value="post">${tr("post")}</option>
+    `;
+  }
 
   render();
 }
@@ -155,66 +177,75 @@ function setLang(v) {
 function render() {
   const box = $("#posts");
   const admin = $("#adminPosts");
+  const empty = $("#empty");
+
+  if (!box || !admin || !empty) return;
 
   box.innerHTML = "";
   admin.innerHTML = "";
-  $("#empty").style.display = posts.length ? "none" : "block";
 
-  posts.forEach(p => {
-    let article = document.createElement("article");
+  empty.style.display = posts.length ? "none" : "block";
+
+  posts.forEach(item => {
+    const article = document.createElement("article");
     article.className = "post";
 
-    article.innerHTML =
-      `<span class="tag">${safe(tr(p.content_type || p.type))}</span>
-       <h3>${safe(p.title)}</h3>
-       <p>${safe(p.description || p.desc || "")}</p>
-       ${p.url ? `<a href="${safe(p.url)}" target="_blank" rel="noopener">${tr("open")} ↗</a>` : ""}`;
+    article.innerHTML = `
+      <span class="tag">${safe(tr(item.content_type || item.type))}</span>
+      <h3>${safe(item.title)}</h3>
+      <p>${safe(item.description || item.desc || "")}</p>
+      ${
+        item.url
+          ? `<a href="${safe(item.url)}" target="_blank" rel="noopener">${tr("open")} ↗</a>`
+          : ""
+      }
+    `;
 
     box.append(article);
 
     if (session) {
-      let row = document.createElement("div");
+      const row = document.createElement("div");
       row.className = "admin-post";
 
-      row.innerHTML =
-        `<span>${safe(p.title)}</span>
-         <span>
-           <button type="button" data-edit="${safe(p.id)}">${tr("edit")}</button>
-           <button type="button" data-del="${safe(p.id)}">${tr("delete")} ×</button>
-         </span>`;
+      row.innerHTML = `
+        <span>${safe(item.title)}</span>
+        <span>
+          <button type="button" data-edit="${safe(item.id)}">${tr("edit")}</button>
+          <button type="button" data-del="${safe(item.id)}">${tr("delete")} ×</button>
+        </span>
+      `;
 
       admin.append(row);
     }
   });
 
-  admin.querySelectorAll("[data-del]").forEach(b => {
-    b.onclick = () => deletePost(b.dataset.del);
+  admin.querySelectorAll("[data-del]").forEach(button => {
+    button.onclick = () => deletePost(button.dataset.del);
   });
 
-  admin.querySelectorAll("[data-edit]").forEach(b => {
-    b.onclick = () => editPost(b.dataset.edit);
+  admin.querySelectorAll("[data-edit]").forEach(button => {
+    button.onclick = () => editPost(button.dataset.edit);
   });
 }
 
 function setAuthUI() {
-  const logged = !!session;
-  $("#authBox").hidden = logged;
-  $("#adminArea").hidden = !logged;
+  const loggedIn = !!session;
+  const authBox = $("#authBox");
+  const adminArea = $("#adminArea");
 
-  if (logged) {
-    $("#adminArea").removeAttribute("hidden");
-  } else {
-    $("#adminArea").setAttribute("hidden", "");
-  }
+  if (authBox) authBox.hidden = loggedIn;
+  if (adminArea) adminArea.hidden = !loggedIn;
 }
 
 async function loadPosts() {
+  const empty = $("#empty");
+
   if (!supabase) {
-    $("#empty").textContent = tr("configMissing");
+    if (empty) empty.textContent = tr("configMissing");
     return;
   }
 
-  $("#empty").textContent = tr("loading");
+  if (empty) empty.textContent = tr("loading");
 
   const { data, error } = await supabase
     .from("posts")
@@ -222,7 +253,7 @@ async function loadPosts() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    $("#empty").textContent = "Unable to load posts: " + error.message;
+    if (empty) empty.textContent = "Unable to load posts: " + error.message;
     return;
   }
 
@@ -230,16 +261,16 @@ async function loadPosts() {
   render();
 }
 
-async function login(e) {
-  e.preventDefault();
+async function login(event) {
+  event.preventDefault();
 
   if (!supabase) {
     message(tr("configMissing"), true);
     return;
   }
 
-  const email = $("#adminEmail").value.trim();
-  const password = $("#adminPassword").value;
+  const email = $("#adminEmail")?.value.trim();
+  const password = $("#adminPassword")?.value;
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
@@ -258,6 +289,8 @@ async function login(e) {
 }
 
 async function logout() {
+  if (!supabase) return;
+
   await supabase.auth.signOut();
   session = null;
   setAuthUI();
@@ -265,7 +298,7 @@ async function logout() {
 }
 
 async function deletePost(id) {
-  if (!confirm(tr("delete") + "?")) return;
+  if (!supabase || !confirm(tr("delete") + "?")) return;
 
   const { error } = await supabase
     .from("posts")
@@ -282,114 +315,185 @@ async function deletePost(id) {
 }
 
 function editPost(id) {
-  const p = posts.find(x => x.id === id);
-  if (!p) return;
+  const item = posts.find(post => String(post.id) === String(id));
+  if (!item) return;
 
   editingId = id;
-  $("#postTitle").value = p.title;
-  $("#postDesc").value = p.description || "";
-  $("#postUrl").value = p.url || "";
-  $("#postType").value = p.content_type || "video";
-  $("#postForm").querySelector('button[type="submit"]').textContent = tr("save");
-  $("#postTitle").focus();
+
+  const title = $("input#postTitle");
+  const description = $("textarea#postDesc");
+  const url = $("input#postUrl");
+  const type = $("select#postType");
+
+  if (title) title.value = item.title || "";
+  if (description) description.value = item.description || "";
+  if (url) url.value = item.url || "";
+  if (type) type.value = item.content_type || "video";
+
+  const submitButton = $("#postForm button[type=submit]");
+  if (submitButton) submitButton.textContent = tr("save");
+
+  title?.focus();
 }
 
-$("#lang").addEventListener("change", e => setLang(e.target.value));
+/* تغيير اللغة */
+const languageSelect = $("#lang");
+if (languageSelect) {
+  languageSelect.addEventListener("change", event => {
+    setLang(event.target.value);
+  });
+}
 
-$("#adminOpen").onclick = () => {
-  $("#adminModal").classList.add("show");
-  $("#adminModal").setAttribute("aria-hidden", "false");
-};
-
-$("#adminClose").onclick = () => {
-  $("#adminModal").classList.remove("show");
-  $("#adminModal").setAttribute("aria-hidden", "true");
-};
-
-$("#adminModal").onclick = e => {
-  if (e.target.id === "adminModal") $("#adminClose").click();
-};
-
-$("#menuBtn").onclick = () => {
-  $("#nav").classList.toggle("open");
-};
-
-$("#nav").querySelectorAll("a").forEach(a => {
-  a.onclick = () => $("#nav").classList.remove("open");
-});
-
-$("#loginForm").onsubmit = login;
-$("#logoutBtn").onclick = logout;
-
-$("#postForm").onsubmit = async e => {
-  e.preventDefault();
-
-  if (!session) {
-    message(tr("needLogin"), true);
-    return;
-  }
-
-  let url = $("#postUrl").value.trim();
-
-  if (url && !/^https?:\/\//i.test(url)) {
-    message(tr("badUrl"), true);
-    return;
-  }
-
-  const payload = {
-    title: $("#postTitle").value.trim(),
-    description: $("#postDesc").value.trim(),
-    url,
-    content_type: $("#postType").value
+/* فتح وإغلاق لوحة التحكم */
+const adminOpen = $("#adminOpen");
+if (adminOpen) {
+  adminOpen.onclick = () => {
+    $("#adminModal")?.classList.add("show");
+    $("#adminModal")?.setAttribute("aria-hidden", "false");
   };
+}
 
-  let result;
+const adminClose = $("#adminClose");
+if (adminClose) {
+  adminClose.onclick = () => {
+    $("#adminModal")?.classList.remove("show");
+    $("#adminModal")?.setAttribute("aria-hidden", "true");
+  };
+}
 
-  if (editingId) {
-    result = await supabase.from("posts").update(payload).eq("id", editingId);
-  } else {
-    result = await supabase.from("posts").insert(payload);
-  }
+const adminModal = $("#adminModal");
+if (adminModal) {
+  adminModal.onclick = event => {
+    if (event.target.id === "adminModal") {
+      adminClose?.click();
+    }
+  };
+}
 
-  if (result.error) {
-    message(result.error.message, true);
-    return;
-  }
+/* قائمة الهاتف */
+const menuButton = $("#menuBtn");
+const navigation = $("#nav");
 
-  editingId = null;
-  e.target.reset();
-  $("#postForm").querySelector('button[type="submit"]').textContent = tr("publish");
-  message(tr("saved"));
-  await loadPosts();
-};
-
-$("#exportBtn").onclick = () => {
-  let blob = new Blob([JSON.stringify(posts, null, 2)], {
-    type: "application/json"
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
   });
 
-  let a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "abdlkarim-posts-backup.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-};
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+    });
+  });
+}
 
-$("#year").textContent = new Date().getFullYear();
+/* تسجيل الدخول والخروج */
+const loginForm = $("#loginForm");
+if (loginForm) loginForm.addEventListener("submit", login);
+
+const logoutButton = $("#logoutBtn");
+if (logoutButton) logoutButton.addEventListener("click", logout);
+
+/* إضافة أو تعديل منشور */
+const postForm = $("#postForm");
+
+if (postForm) {
+  postForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!session || !supabase) {
+      message(tr("needLogin"), true);
+      return;
+    }
+
+    const title = $("input#postTitle");
+    const description = $("textarea#postDesc");
+    const urlField = $("input#postUrl");
+    const typeField = $("select#postType");
+
+    const url = urlField?.value.trim() || "";
+
+    if (url && !/^https?:\/\//i.test(url)) {
+      message(tr("badUrl"), true);
+      return;
+    }
+
+    const payload = {
+      title: title?.value.trim() || "",
+      description: description?.value.trim() || "",
+      url,
+      content_type: typeField?.value || "video"
+    };
+
+    let result;
+
+    if (editingId) {
+      result = await supabase
+        .from("posts")
+        .update(payload)
+        .eq("id", editingId);
+    } else {
+      result = await supabase
+        .from("posts")
+        .insert(payload);
+    }
+
+    if (result.error) {
+      message(result.error.message, true);
+      return;
+    }
+
+    editingId = null;
+    postForm.reset();
+
+    const submitButton = postForm.querySelector("button[type=submit]");
+    if (submitButton) submitButton.textContent = tr("publish");
+
+    message(tr("saved"));
+    await loadPosts();
+  });
+}
+
+/* تصدير نسخة احتياطية */
+const exportButton = $("#exportBtn");
+
+if (exportButton) {
+  exportButton.onclick = () => {
+    const blob = new Blob(
+      [JSON.stringify(posts, null, 2)],
+      { type: "application/json" }
+    );
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "abdlkarim-posts-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+  };
+}
+
+/* السنة الحالية */
+const yearElement = $("#year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+/* تشغيل اللغة العربية أولاً */
 setLang("ar");
 
-const cfg = window.APP_CONFIG || {};
+/* إعداد Supabase */
+const config = window.APP_CONFIG || {};
 
 if (
   window.supabase &&
-  cfg.SUPABASE_URL &&
-  !cfg.SUPABASE_URL.includes("PASTE_") &&
-  cfg.SUPABASE_ANON_KEY &&
-  !cfg.SUPABASE_ANON_KEY.includes("PASTE_")
+  config.SUPABASE_URL &&
+  !config.SUPABASE_URL.includes("PASTE_") &&
+  config.SUPABASE_ANON_KEY &&
+  !config.SUPABASE_ANON_KEY.includes("PASTE_")
 ) {
   supabase = window.supabase.createClient(
-    cfg.SUPABASE_URL,
-    cfg.SUPABASE_ANON_KEY
+    config.SUPABASE_URL,
+    config.SUPABASE_ANON_KEY
   );
 
   supabase.auth.getSession().then(({ data }) => {
@@ -398,18 +502,29 @@ if (
     loadPosts();
   });
 
-  supabase.auth.onAuthStateChange((_event, s) => {
-    session = s;
+  supabase.auth.onAuthStateChange((_event, currentSession) => {
+    session = currentSession;
     setAuthUI();
-    if (s) loadPosts();
-    else render();
+
+    if (currentSession) {
+      loadPosts();
+    } else {
+      render();
+    }
   });
 } else {
-  $("#empty").textContent = tr("configMissing");
-  $("#authBox").hidden = false;
+  const empty = $("#empty");
+  if (empty) empty.textContent = tr("configMissing");
+
+  const authBox = $("#authBox");
+  if (authBox) authBox.hidden = false;
+
   setAuthUI();
 }
 
+/* تسجيل Service Worker */
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").catch(error => {
+    console.error("Service Worker error:", error);
+  });
 }
