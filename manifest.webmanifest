@@ -1,0 +1,17 @@
+{
+  "name": "Abdlkarim Bassal",
+  "short_name": "Abdlkarim",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071329",
+  "theme_color": "#071329",
+  "description": "المنصة الرسمية لعبدالكريم بصل",
+  "icons": [
+    {
+      "src": "logo.jpeg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
