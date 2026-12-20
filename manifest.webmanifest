@@ -1,17 +1,16 @@
 {
-  "name": "Abdlkarim Bassal",
-  "short_name": "Abdlkarim",
-  "description": "الموقع الرسمي لعبدالكريم بصل",
+  "name": "عبدالكريم بصل | المنصة الرسمية",
+  "short_name": "عبدالكريم بصل",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
+  "background_color": "#071329",
+  "theme_color": "#071329",
+  "description": "المنصة الرسمية لعبدالكريم بصل",
   "icons": [
     {
-      "src": "./assets/icon.svg",
+      "src": "logo.jpeg",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
