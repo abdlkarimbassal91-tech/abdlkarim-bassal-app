@@ -1,147 +1,707 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081426">
-  <meta name="description" content="الموقع الرسمي لعبدالكريم بصل — محتوى ورسائل وتذكيرات هادفة.">
-  <title>عبدالكريم بصل | الموقع الرسمي</title>
-  <link rel="icon" href="assets/logo.jpeg">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Abdlkarim Bassal | عبدالكريم بصل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040b11;
+      --bg-navy: #0a1b26;
+      --gold-1: #fff0b8;
+      --gold-2: #d4af37;
+      --gold-3: #9e7b1b;
+      --card-bg: rgba(11, 27, 38, 0.72);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --text-main: #f8f5ec;
+      --text-muted: #b9c5cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.22), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(16, 62, 74, 0.45), transparent 50%),
+        linear-gradient(180deg, #06131c 0%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Islamic geometric overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(30deg, rgba(212, 175, 55, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.03) 87.5%, rgba(212, 175, 55, 0.03)),
+        linear-gradient(150deg, rgba(212, 175, 55, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.03) 87.5%, rgba(212, 175, 55, 0.03)),
+        linear-gradient(30deg, rgba(212, 175, 55, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.03) 87.5%, rgba(212, 175, 55, 0.03)),
+        linear-gradient(150deg, rgba(212, 175, 55, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.03) 87.5%, rgba(212, 175, 55, 0.03));
+      background-size: 60px 105px;
+      background-position: 0 0, 0 0, 30px 52px, 30px 52px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Language Switcher */
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(8, 20, 29, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 6px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .lang-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      color: #071118;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Hero Luxury Card */
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      overflow: hidden;
+      text-align: center;
+      backdrop-filter: blur(18px);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 240, 184, 0.25);
+      position: relative;
+    }
+
+    .banner-wrap {
+      width: 100%;
+      height: 155px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b1e29, #133142);
+    }
+
+    .banner-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 11, 17, 0.1) 0%, rgba(11, 27, 38, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-ring {
+      width: 122px;
+      height: 122px;
+      margin: -62px auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--gold-3), var(--gold-1), var(--gold-2), var(--gold-3), var(--gold-1), var(--gold-3));
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.7),
+        0 0 28px rgba(212, 175, 55, 0.32);
+      position: relative;
+      z-index: 3;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.28); }
+      50% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 38px rgba(243, 215, 124, 0.55); }
+    }
+
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #08151e;
+      border: 2px solid #08151e;
+      display: block;
+    }
+
+    .hero-body {
+      padding: 0 22px 26px;
+    }
+
+    .brand-name {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 27px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff6d1 0%, #d4af37 55%, #b58d24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 2.2px;
+      color: var(--gold-1);
+      opacity: 0.82;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .motto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.1));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-1);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 6px -4px;
+      color: var(--gold-1);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section-header::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.45), transparent);
+    }
+
+    [dir="rtl"] .section-header::after {
+      background: linear-gradient(270deg, rgba(212, 175, 55, 0.45), transparent);
+    }
+
+    /* Luxury Social Buttons */
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(16, 37, 50, 0.85), rgba(8, 21, 30, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .social-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 240, 184, 0.08), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .social-card:hover::before {
+      left: 140%;
+    }
+
+    .social-card:hover {
+      border-color: rgba(243, 215, 124, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(212, 175, 55, 0.16);
+    }
+
+    .social-card:active {
+      transform: scale(0.98);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .svg-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      flex-shrink: 0;
+    }
+
+    .svg-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .social-info {
+      display: flex;
+      flex-direction: column;
+      text-align: start;
+    }
+
+    .social-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .social-handle {
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: start;
+    }
+
+    .arrow-chip {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-1);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Premium Support Card */
+    .support-card {
+      position: relative;
+      background:
+        radial-gradient(circle at top right, rgba(243, 215, 124, 0.2), transparent 55%),
+        linear-gradient(155deg, rgba(22, 46, 58, 0.92), rgba(9, 21, 29, 0.98));
+      border: 1px solid rgba(243, 215, 124, 0.55);
+      border-radius: 24px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .support-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(243, 215, 124, 0.45);
+      color: var(--gold-1);
+    }
+
+    .support-card h2 {
+      font-size: 18px;
+      color: var(--gold-1);
+      margin-bottom: 6px;
+    }
+
+    .support-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .paypal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff1b8 0%, #d4af37 55%, #b3891d 100%);
+      color: #071118;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .paypal-btn:active {
+      transform: scale(0.98);
+    }
+
+    .paypal-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Footer Actions */
+    .actions-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .share-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .share-btn:hover {
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(185, 197, 204, 0.65);
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0d2432;
+      color: var(--gold-1);
+      border: 1px solid var(--gold-2);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      display: none;
+      z-index: 999;
+    }
+  </style>
 </head>
 <body>
-  <div class="topline"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Abdlkarim Bassal">
-      <img src="assets/logo.jpeg" alt="شعار عبدالكريم بصل">
-      <span><strong data-i18n="brand">عبدالكريم بصل</strong><small data-i18n="official">الموقع الرسمي</small></span>
-    </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#home" data-i18n="nav_home">الرئيسية</a>
-      <a href="#about" data-i18n="nav_about">نبذة عني</a>
-      <a href="#content" data-i18n="nav_content">المحتوى</a>
-      <a href="#social" data-i18n="nav_social">منصاتي</a>
-      <a href="#contact" data-i18n="nav_contact">تواصل</a>
-    </nav>
-    <div class="header-actions">
-      <label class="language-wrap">
-        <span class="sr-only" data-i18n="language">اللغة</span>
-        <select id="languageSelect" aria-label="Select language">
-          <option value="ar">العربية</option><option value="de">Deutsch</option><option value="en">English</option>
-        </select>
-      </label>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
+  <div class="app-shell">
+    <!-- Language Switcher -->
+    <div class="lang-bar">
+      <button class="lang-btn active" data-lang="ar">العربية</button>
+      <button class="lang-btn" data-lang="de">Deutsch</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+      <button class="lang-btn" data-lang="en">English</button>
     </div>
-  </header>
 
-  <div class="mobile-backdrop" id="mobileBackdrop"></div>
-  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <div class="mobile-menu-head">
-      <img src="assets/logo.jpeg" alt="">
-      <button id="menuClose" class="menu-close" aria-label="Close menu">×</button>
+    <!-- Hero Profile Card -->
+    <section class="hero-card">
+      <div class="banner-wrap">
+        <img src="banner.jpg" alt="Abdlkarim Bassal Banner" onerror="this.style.display='none'" />
+      </div>
+      <div class="logo-ring">
+        <img src="logo.png" alt="Abdlkarim Bassal Logo" onerror="this.style.display='none'" />
+      </div>
+      <div class="hero-body">
+        <h1 class="brand-name" id="t-name">عبدالكريم بصل</h1>
+        <div class="brand-sub">ABDLKARIM BASSAL</div>
+        <div class="motto-badge">
+          <span>✦</span>
+          <span id="t-motto">إن الدال على الخير كفاعله</span>
+          <span>✦</span>
+        </div>
+        <p class="hero-desc" id="t-desc"></p>
+      </div>
+    </section>
+
+    <!-- Official Social Channels -->
+    <div class="section-header" id="t-links-title"></div>
+    <section class="links-grid" id="links-container"></section>
+
+    <!-- PayPal Support Card -->
+    <section class="support-card">
+      <div class="support-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h2 id="t-support-title"></h2>
+      <p id="t-support-desc"></p>
+      <a class="paypal-btn" id="paypal-link" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+        </svg>
+        <span id="t-paypal-btn"></span>
+      </a>
+    </section>
+
+    <!-- Share Action -->
+    <div class="actions-row">
+      <button class="share-btn" id="share-btn"></button>
     </div>
-    <a href="#home" data-i18n="nav_home">الرئيسية</a>
-    <a href="#about" data-i18n="nav_about">نبذة عني</a>
-    <a href="#content" data-i18n="nav_content">المحتوى</a>
-    <a href="#social" data-i18n="nav_social">منصاتي</a>
-    <a href="#contact" data-i18n="nav_contact">تواصل</a>
-    <div class="mobile-language">
-      <span data-i18n="language">اللغة</span>
-      <select id="mobileLanguageSelect" aria-label="Select language">
-        <option value="ar">العربية</option><option value="de">Deutsch</option><option value="en">English</option>
-      </select>
-    </div>
-  </aside>
 
-  <main>
-    <section class="hero section-shell" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span><b data-i18n="eyebrow">أهلاً وسهلاً بكم</b></div>
-        <h1 data-i18n="hero_title">الكلمة الطيبة<br><em>أثرٌ يبقى</em></h1>
-        <p data-i18n="hero_text">مساحة تجمع رسائل هادفة، وتذكيرات نافعة، ومحتوى قريب من القلب.</p>
-        <div class="hero-buttons">
-          <a class="button button-gold" href="#content" data-i18n="explore">اكتشف المحتوى <span>↙</span></a>
-          <a class="button button-outline" href="#about" data-i18n="more_about">تعرّف عليّ</a>
-        </div>
-        <div class="hero-note"><span class="note-line"></span><span data-i18n="hero_note">رسالة طيبة قد تصنع فرقاً كبيراً.</span></div>
-      </div>
-      <div class="hero-art">
-        <div class="art-glow"></div>
-        <div class="logo-frame"><img src="assets/logo.jpeg" alt="شعار عبدالكريم بصل"></div>
-        <div class="art-caption"><span class="caption-dot"></span><span data-i18n="signature">عبدالكريم بصل · المنصة الرسمية</span></div>
-      </div>
-      <div class="hero-index">01 <span>—</span> 05</div>
-    </section>
+    <div class="footer-note">© 2026 Abdlkarim Bassal</div>
+  </div>
 
-    <section class="intro-strip">
-      <div class="section-shell strip-inner">
-        <span class="strip-mark">✦</span>
-        <p data-i18n="strip">محتوى هادف • كلمة طيبة • أثر إيجابي</p>
-        <span class="strip-mark">✦</span>
-      </div>
-    </section>
+  <div class="toast" id="toast"></div>
 
-    <section class="section-shell about-section" id="about">
-      <div class="section-heading">
-        <span class="section-kicker" data-i18n="about_kicker">من أنا</span>
-        <h2 data-i18n="about_title">أهتمّ بأن تصل <em>الفكرة بصدق.</em></h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-symbol">ع<span>ب</span></div>
-        <div class="about-copy">
-          <p data-i18n="about_text">أنا عبدالكريم بصل، صانع محتوى أشارك من خلال منصاتي مقاطع ورسائل وتذكيرات هادفة، وأسعى إلى نشر الكلمة الطيبة والمعلومة النافعة بأسلوب واضح وقريب من القلب.</p>
-          <div class="about-signature">Abdlkarim Bassal</div>
-        </div>
-      </div>
-    </section>
+  <script>
+    const CONFIG = {
+      paypal: "https://paypal.me/AbdlkarimBassal",
+      links: [
+        {
+          key: "linktree",
+          handle: "linktr.ee/Abdlkarim.Bassal",
+          url: "https://linktr.ee/Abdlkarim.Bassal",
+          color: "#43E660",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.51 5.853l4.005-4.117 2.325 2.381-4.201 4.005h5.909v3.305h-5.937l4.229 4.108-2.325 2.334-5.741-5.769-5.741 5.769-2.325-2.325 4.229-4.108H2v-3.305h5.909L3.708 4.117l2.325-2.381 4.005 4.117V0h3.472v5.853zM10.038 16.16h3.472v7.84h-3.472v-7.84z"/></svg>'
+        },
+        {
+          key: "facebook",
+          handle: "@abdlkarim.bassal",
+          url: "https://facebook.com/abdlkarim.bassal",
+          color: "#1877F2",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+        },
+        {
+          key: "instagram",
+          handle: "@abdlkarim_bassal",
+          url: "https://instagram.com/abdlkarim_bassal",
+          color: "#E4405F",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>'
+        },
+        {
+          key: "tiktok",
+          handle: "@abdlkarim.bassal",
+          url: "https://tiktok.com/@abdlkarim.bassal",
+          color: "#f3d77c",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
+        },
+        {
+          key: "snapchat",
+          handle: "abdlkarimbassal",
+          url: "https://snapchat.com/add/abdlkarimbassal",
+          color: "#FFFC00",
+          svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301a.627.627 0 0 1 .272-.062c.134 0 .268.04.382.114.236.153.368.423.337.694-.029.266-.226.489-.491.572l-.054.017c-.276.087-.735.233-1.031.43-.265.176-.244.41-.178.575.039.099.094.202.162.307.611.941 1.524 1.662 2.511 1.984.287.093.465.363.44.66-.024.286-.239.521-.524.572-.42.076-.979.164-1.578.293-.143.031-.217.163-.245.286-.034.148-.055.349-.079.56-.022.199-.046.41-.088.622-.045.225-.236.382-.465.382a.592.592 0 0 1-.126-.014c-.391-.086-.93-.164-1.531-.164-.455 0-.937.044-1.404.18-.579.169-1.074.541-1.647.971-.648.486-1.383 1.038-2.444 1.038-.035 0-.07-.001-.105-.002h-.092c-.035.001-.07.002-.105.002-1.061 0-1.796-.552-2.444-1.038-.573-.43-1.068-.802-1.647-.971-.467-.136-.949-.18-1.404-.18-.601 0-1.14.078-1.531.164a.592.592 0 0 1-.126.014c-.229 0-.42-.157-.465-.382-.042-.212-.066-.423-.088-.622-.024-.211-.045-.412-.079-.56-.028-.123-.102-.255-.245-.286-.599-.129-1.158-.217-1.578-.293-.285-.051-.5-.286-.524-.572-.025-.297.153-.567.44-.66.987-.322 1.9-1.043 2.511-1.984.068-.105.123-.208.162-.307.066-.165.087-.399-.178-.575-.296-.197-.755-.343-1.031-.43l-.054-.017c-.265-.083-.462-.306-.491-.572-.031-.271.101-.541.337-.694a.705.705 0 0 1 .382-.114c.094 0 .187.021.272.062.374.181.733.285 1.033.301.198 0 .326-.045.401-.09-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>'
+        }
+      ]
+    };
 
-    <section class="content-section" id="content">
-      <div class="section-shell">
-        <div class="section-heading heading-row">
-          <div><span class="section-kicker" data-i18n="content_kicker">ماذا أشارك؟</span><h2 data-i18n="content_title">مساحات <em>للفائدة.</em></h2></div>
-          <p data-i18n="content_intro">اختر القسم الذي يهمّك وتابع جديد المحتوى عبر منصاتي.</p>
-        </div>
-        <div class="content-cards">
-          <article class="content-card"><div class="card-number">01</div><div class="card-icon">✧</div><h3 data-i18n="card1_title">تذكيرات إيمانية</h3><p data-i18n="card1_text">رسائل قصيرة تذكّر بالخير وتقرّب المعنى إلى القلب.</p><a href="https://youtube.com/@abdlkarim.bassal" target="_blank" rel="noopener" data-i18n="watch">شاهد المحتوى <span>↗</span></a></article>
-          <article class="content-card featured"><div class="card-number">02</div><div class="card-icon">◈</div><h3 data-i18n="card2_title">مقاطع ورسائل</h3><p data-i18n="card2_text">مقاطع مختارة وأفكار هادفة قابلة للمشاركة.</p><a href="https://tiktok.com/@abdlkarim.bassal" target="_blank" rel="noopener" data-i18n="watch">شاهد المحتوى <span>↗</span></a></article>
-          <article class="content-card"><div class="card-number">03</div><div class="card-icon">⌁</div><h3 data-i18n="card3_title">معلومة نافعة</h3><p data-i18n="card3_text">محتوى يهدف إلى توضيح المعلومة ونشر الوعي.</p><a href="https://instagram.com/abdlkarim_bassal" target="_blank" rel="noopener" data-i18n="watch">شاهد المحتوى <span>↗</span></a></article>
-        </div>
-      </div>
-    </section>
+    const TEXTS = {
+      ar: {
+        dir: "rtl",
+        name: "عبدالكريم بصل",
+        motto: "إن الدال على الخير كفاعله",
+        desc: "محتوى ديني إسلامي هادف لنشر الخير والتذكير النافع. يسعدني انضمامك إلى مجتمعي عبر المنصات الرسمية ومشاركة الفائدة.",
+        linksTitle: "منصاتي الرسمية",
+        linktree: "جميع حساباتي في رابط واحد",
+        facebook: "فيسبوك",
+        instagram: "إنستغرام",
+        tiktok: "تيك توك",
+        snapchat: "سناب شات",
+        supportTitle: "دعم استمرارية المحتوى",
+        supportDesc: "المساهمة اختيارية تماماً عبر PayPal وتساعد في تطوير وصناعة محتوى نافع يخدم الجميع.",
+        paypalBtn: "ادعمني عبر PayPal",
+        shareBtn: "✦ مشاركة التطبيق مع الأحبة",
+        copied: "تم نسخ رابط التطبيق بنجاح!"
+      },
+      de: {
+        dir: "ltr",
+        name: "Abdlkarim Bassal",
+        motto: "Wer zum Guten führt, ist wie der, der es tut",
+        desc: "Islamische Inhalte mit dem Ziel, Gutes zu verbreiten und nützliche Erinnerungen zu teilen. Folge mir auf allen offiziellen Kanälen.",
+        linksTitle: "Offizielle Kanäle",
+        linktree: "Alle Links an einem Ort",
+        facebook: "Facebook",
+        instagram: "Instagram",
+        tiktok: "TikTok",
+        snapchat: "Snapchat",
+        supportTitle: "Inhalte unterstützen",
+        supportDesc: "Jeder Beitrag über PayPal ist freiwillig und hilft dabei, weitere nützliche Inhalte zu erstellen.",
+        paypalBtn: "Über PayPal unterstützen",
+        shareBtn: "✦ App teilen",
+        copied: "App-Link wurde kopiert!"
+      },
+      fr: {
+        dir: "ltr",
+        name: "Abdlkarim Bassal",
+        motto: "Celui qui guide vers le bien est comme celui qui l’accomplit",
+        desc: "Contenu religieux islamique visant à propager le bien et à partager des rappels bénéfiques. Rejoignez-moi sur mes réseaux officiels.",
+        linksTitle: "Réseaux officiels",
+        linktree: "Tous mes liens en un clic",
+        facebook: "Facebook",
+        instagram: "Instagram",
+        tiktok: "TikTok",
+        snapchat: "Snapchat",
+        supportTitle: "Soutenir le contenu",
+        supportDesc: "Votre contribution via PayPal est entièrement facultative et aide à poursuivre la création de contenu utile.",
+        paypalBtn: "Soutenir via PayPal",
+        shareBtn: "✦ Partager l'application",
+        copied: "Lien copié avec succès !"
+      },
+      en: {
+        dir: "ltr",
+        name: "Abdlkarim Bassal",
+        motto: "Whoever guides to good is like the one who does it",
+        desc: "Purposeful Islamic content focused on spreading goodness and beneficial reminders. Join me across all my official platforms.",
+        linksTitle: "Official Channels",
+        linktree: "All my links in one place",
+        facebook: "Facebook",
+        instagram: "Instagram",
+        tiktok: "TikTok",
+        snapchat: "Snapchat",
+        supportTitle: "Support Content",
+        supportDesc: "Contributions via PayPal are completely optional and help support creating more beneficial content.",
+        paypalBtn: "Support via PayPal",
+        shareBtn: "✦ Share App",
+        copied: "App link copied!"
+      }
+    };
 
-    <section class="section-shell social-section" id="social">
-      <div class="section-heading">
-        <span class="section-kicker" data-i18n="social_kicker">ابقَ على تواصل</span>
-        <h2 data-i18n="social_title">تابعني عبر <em>منصاتي.</em></h2>
-        <p data-i18n="social_text">يسعدني وجودك ومتابعتك للمحتوى الجديد.</p>
-      </div>
-      <div class="social-grid">
-        <a class="social-link" href="https://youtube.com/@abdlkarim.bassal" target="_blank" rel="noopener"><span class="social-icon youtube">▶</span><span>YouTube</span><b>↗</b></a>
-        <a class="social-link" href="https://instagram.com/abdlkarim_bassal" target="_blank" rel="noopener"><span class="social-icon instagram">◎</span><span>Instagram</span><b>↗</b></a>
-        <a class="social-link" href="https://tiktok.com/@abdlkarim.bassal" target="_blank" rel="noopener"><span class="social-icon tiktok">♪</span><span>TikTok</span><b>↗</b></a>
-        <a class="social-link" href="https://facebook.com/abdlkarim.bassal" target="_blank" rel="noopener"><span class="social-icon facebook">f</span><span>Facebook</span><b>↗</b></a>
-        <a class="social-link" href="https://snapchat.com/add/abdlkarimbassal" target="_blank" rel="noopener"><span class="social-icon snapchat">◉</span><span>Snapchat</span><b>↗</b></a>
-        <a class="social-link" href="https://linktr.ee/Abdlkarim.Bassal" target="_blank" rel="noopener"><span class="social-icon linktree">⌘</span><span>Linktree</span><b>↗</b></a>
-      </div>
-    </section>
+    const linksContainer = document.getElementById("links-container");
+    document.getElementById("paypal-link").href = CONFIG.paypal;
 
-    <section class="contact-section" id="contact">
-      <div class="section-shell contact-inner">
-        <div><span class="section-kicker" data-i18n="contact_kicker">كلمة أو استفسار؟</span><h2 data-i18n="contact_title">يسعدني <em>تواصلك.</em></h2><p data-i18n="contact_text">يمكنك مراسلتي أو الوصول إلى جميع حساباتي من خلال الروابط الرسمية.</p></div>
-        <a class="button button-gold" href="https://linktr.ee/Abdlkarim.Bassal" target="_blank" rel="noopener" data-i18n="contact_button">كل روابط التواصل <span>↗</span></a>
-      </div>
-    </section>
-  </main>
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2200);
+    }
 
-  <footer class="site-footer">
-    <div class="section-shell footer-inner">
-      <a class="footer-brand" href="#home"><img src="assets/logo.jpeg" alt=""><span>Abdlkarim Bassal</span></a>
-      <span data-i18n="copyright">© 2026 عبدالكريم بصل. جميع الحقوق محفوظة.</span>
-      <a href="#home" class="back-top" data-i18n="back_top">العودة للأعلى ↑</a>
-    </div>
-  </footer>
-  <script src="app.js"></script>
+    function setLanguage(lang) {
+      const t = TEXTS[lang] || TEXTS.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("t-name").textContent = t.name;
+      document.getElementById("t-motto").textContent = t.motto;
+      document.getElementById("t-desc").textContent = t.desc;
+      document.getElementById("t-links-title").textContent = t.linksTitle;
+      document.getElementById("t-support-title").textContent = t.supportTitle;
+      document.getElementById("t-support-desc").textContent = t.supportDesc;
+      document.getElementById("t-paypal-btn").textContent = t.paypalBtn;
+      document.getElementById("share-btn").textContent = t.shareBtn;
+
+      linksContainer.innerHTML = "";
+      CONFIG.links.forEach(item => {
+        const a = document.createElement("a");
+        a.className = "social-card";
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = `
+          <div class="social-left">
+            <div class="svg-box" style="color:${item.color};">${item.svg}</div>
+            <div class="social-info">
+              <span class="social-title">${t[item.key]}</span>
+              <span class="social-handle">${item.handle}</span>
+            </div>
+          </div>
+          <span class="arrow-chip">${t.dir === "rtl" ? "←" : "→"}</span>
+        `;
+        linksContainer.appendChild(a);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      localStorage.setItem("app_lang", lang);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("share-btn").addEventListener("click", async () => {
+      const lang = localStorage.getItem("app_lang") || "ar";
+      const t = TEXTS[lang] || TEXTS.ar;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: t.name, text: t.motto, url: window.location.href });
+        } catch (e) {}
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast(t.copied);
+      }
+    });
+
+    setLanguage(localStorage.getItem("app_lang") || "ar");
+  </script>
 </body>
 </html>
