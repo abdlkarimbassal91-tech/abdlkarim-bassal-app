@@ -83,8 +83,8 @@
     });
     els.lang.value = lang;
     els.menu.setAttribute("aria-label", lang === "ar" ? "فتح القائمة" : lang === "de" ? "Menü öffnen" : "Open menu");
-    renderPosts();
-    renderAdminPosts();
+    try { renderPosts(); } catch (error) { console.error("Posts language refresh:", error); }
+    try { renderAdminPosts(); } catch (error) { console.error("Admin language refresh:", error); }
     try { localStorage.setItem("ab-language", lang); } catch (_) {}
   }
 
@@ -92,6 +92,18 @@
     els.nav.classList.toggle("open", open);
     els.menu.setAttribute("aria-expanded", String(open));
     els.nav.setAttribute("aria-hidden", String(!open));
+  }
+
+  // Core navigation and language controls are initialized early and independently.
+  if (els.menu && els.nav) {
+    els.menu.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      setMenu(els.menu.getAttribute("aria-expanded") !== "true");
+    });
+  }
+  if (els.lang) {
+    els.lang.addEventListener("change", event => applyLanguage(event.target.value));
   }
   function showModal() {
     els.modal.classList.add("open");
@@ -196,9 +208,7 @@
     await loadPosts();
   }
 
-  els.lang.addEventListener("change", event => applyLanguage(event.target.value));
-  els.menu.addEventListener("click", () => setMenu(els.menu.getAttribute("aria-expanded") !== "true"));
-  els.nav.addEventListener("click", event => {
+  if (els.nav) els.nav.addEventListener("click", event => {
     if (event.target.closest("a")) setMenu(false);
     if (event.target.closest("#adminOpenButton")) showModal();
   });

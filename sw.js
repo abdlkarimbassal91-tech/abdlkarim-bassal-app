@@ -1,4 +1,4 @@
-const CACHE_NAME = "abdlkarim-site-v6";
+const CACHE_NAME = "abdlkarim-site-v9";
 const CORE_ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./config.js", "./manifest.webmanifest", "./assets/logo-192.png", "./assets/logo-512.png", "./assets/logo.jpeg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
