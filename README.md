@@ -1,4 +1,18 @@
-# موقع عبدالكريم بصل — النسخة المحدّثة
-فك الضغط ثم ارفع جميع محتويات هذا المجلد إلى جذر مستودع GitHub Pages بعد أخذ نسخة احتياطية من النسخة الحالية. لا ترفع ملف ZIP نفسه.
-تتضمن الحزمة الشعار الشخصي الأصلي `logo.jpeg` وأيقونات التواصل الستة وملفات الموقع.
-ظهور المنشورات يعتمد على إعدادات مشروع Supabase وسياسات قاعدة البيانات. لا تضع مفتاح service_role في الموقع.
+# Abdlkarim Bassal — New Website
+
+This is a completely new static website, built independently from the previous site system.
+
+## Included
+- `index.html` — website structure
+- `style.css` — responsive navy/gold design
+- `app.js` — mobile navigation and Arabic/German/English language switching
+- `assets/logo.jpeg` — supplied original logo
+
+## Publish with GitHub Pages
+1. Download and unzip this archive.
+2. Open your repository: https://github.com/abdlkarimbassal91-tech/abdlkarim-bassal-app
+3. Back up or remove the old site files from the repository root.
+4. Upload the contents of this folder (not the ZIP file) to the repository root.
+5. Commit the changes. GitHub Pages should publish from the configured branch/root.
+
+The site is static and does not require Supabase or API keys. The language choice is saved in the visitor's browser. The social links are configured in `index.html`.

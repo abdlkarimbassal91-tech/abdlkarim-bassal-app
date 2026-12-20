@@ -3,129 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="صانع محتوى أشارك عبر منصاتي مقاطع ورسائل وتذكيرات هادفة، لنشر الكلمة الطيبة والمعلومة النافعة.">
-  <title>عبدالكريم بصل | المنصة الرسمية</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/logo-192.png" type="image/png">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="./config.js"></script>
-  <script defer src="./app.js"></script>
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="الموقع الرسمي لعبدالكريم بصل — محتوى ورسائل وتذكيرات هادفة.">
+  <title>عبدالكريم بصل | الموقع الرسمي</title>
+  <link rel="icon" href="assets/logo.jpeg">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="topline"></div>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Abdlkarim Bassal home">
-      <img class="brand-logo" src="./assets/logo.jpeg" alt="شعار عبدالكريم بصل">
-      <span class="brand-name">Abdlkarim <b>Bassal</b></span>
+    <a class="brand" href="#home" aria-label="Abdlkarim Bassal">
+      <img src="assets/logo.jpeg" alt="شعار عبدالكريم بصل">
+      <span><strong data-i18n="brand">عبدالكريم بصل</strong><small data-i18n="official">الموقع الرسمي</small></span>
     </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" data-i18n="nav_home">الرئيسية</a>
+      <a href="#about" data-i18n="nav_about">نبذة عني</a>
+      <a href="#content" data-i18n="nav_content">المحتوى</a>
+      <a href="#social" data-i18n="nav_social">منصاتي</a>
+      <a href="#contact" data-i18n="nav_contact">تواصل</a>
+    </nav>
     <div class="header-actions">
-      <label class="sr-only" for="languageSelect">Language</label>
-      <select id="languageSelect" class="language-select" aria-label="Language">
-        <option value="ar">العربية</option>
-        <option value="de">Deutsch</option>
-        <option value="en">English</option>
-      </select>
-      <button id="menuButton" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <label class="language-wrap">
+        <span class="sr-only" data-i18n="language">اللغة</span>
+        <select id="languageSelect" aria-label="Select language">
+          <option value="ar">العربية</option><option value="de">Deutsch</option><option value="en">English</option>
+        </select>
+      </label>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <nav id="mainNav" class="main-nav" aria-hidden="true">
-      <a href="#home" data-i18n="navHome">الرئيسية</a>
-      <a href="#about" data-i18n="navAbout">من أنا</a>
-      <a href="#content" data-i18n="navContent">المحتوى</a>
-      <a href="#contact" data-i18n="navContact">تواصل معي</a>
-      <button id="adminOpenButton" class="nav-admin" type="button" data-i18n="admin">لوحة التحكم</button>
-    </nav>
   </header>
 
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-head">
+      <img src="assets/logo.jpeg" alt="">
+      <button id="menuClose" class="menu-close" aria-label="Close menu">×</button>
+    </div>
+    <a href="#home" data-i18n="nav_home">الرئيسية</a>
+    <a href="#about" data-i18n="nav_about">نبذة عني</a>
+    <a href="#content" data-i18n="nav_content">المحتوى</a>
+    <a href="#social" data-i18n="nav_social">منصاتي</a>
+    <a href="#contact" data-i18n="nav_contact">تواصل</a>
+    <div class="mobile-language">
+      <span data-i18n="language">اللغة</span>
+      <select id="mobileLanguageSelect" aria-label="Select language">
+        <option value="ar">العربية</option><option value="de">Deutsch</option><option value="en">English</option>
+      </select>
+    </div>
+  </aside>
+
   <main>
-    <section id="home" class="hero section-wrap">
+    <section class="hero section-shell" id="home">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="welcome">الموقع الرسمي</p>
-        <h1><span data-i18n="heroTitle">أهلاً بكم في</span><br><em>Abdlkarim Bassal</em></h1>
-        <p class="hero-description" data-i18n="heroText">صانع محتوى أشارك من خلال منصاتي مقاطع ورسائل وتذكيرات هادفة، وأسعى إلى نشر الكلمة الطيبة والمعلومة النافعة بأسلوب واضح وقريب من القلب.</p>
-        <a class="primary-link" href="#content" data-i18n="discover">اكتشف المحتوى</a>
+        <div class="eyebrow"><span></span><b data-i18n="eyebrow">أهلاً وسهلاً بكم</b></div>
+        <h1 data-i18n="hero_title">الكلمة الطيبة<br><em>أثرٌ يبقى</em></h1>
+        <p data-i18n="hero_text">مساحة تجمع رسائل هادفة، وتذكيرات نافعة، ومحتوى قريب من القلب.</p>
+        <div class="hero-buttons">
+          <a class="button button-gold" href="#content" data-i18n="explore">اكتشف المحتوى <span>↙</span></a>
+          <a class="button button-outline" href="#about" data-i18n="more_about">تعرّف عليّ</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span><span data-i18n="hero_note">رسالة طيبة قد تصنع فرقاً كبيراً.</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <img class="hero-logo" src="./assets/logo.jpeg" alt="" loading="eager"><div class="gold-dot"></div>
+      <div class="hero-art">
+        <div class="art-glow"></div>
+        <div class="logo-frame"><img src="assets/logo.jpeg" alt="شعار عبدالكريم بصل"></div>
+        <div class="art-caption"><span class="caption-dot"></span><span data-i18n="signature">عبدالكريم بصل · المنصة الرسمية</span></div>
+      </div>
+      <div class="hero-index">01 <span>—</span> 05</div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="section-shell strip-inner">
+        <span class="strip-mark">✦</span>
+        <p data-i18n="strip">محتوى هادف • كلمة طيبة • أثر إيجابي</p>
+        <span class="strip-mark">✦</span>
       </div>
     </section>
 
-    <section id="about" class="section-wrap content-section">
+    <section class="section-shell about-section" id="about">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="aboutEyebrow">نبذة</p>
-        <h2 data-i18n="aboutTitle">من أنا</h2>
+        <span class="section-kicker" data-i18n="about_kicker">من أنا</span>
+        <h2 data-i18n="about_title">أهتمّ بأن تصل <em>الفكرة بصدق.</em></h2>
       </div>
-      <p class="about-text" data-i18n="aboutText">صانع محتوى أشارك من خلال منصاتي مقاطع ورسائل وتذكيرات هادفة، وأسعى إلى نشر الكلمة الطيبة والمعلومة النافعة بأسلوب واضح وقريب من القلب.</p>
+      <div class="about-grid">
+        <div class="about-symbol">ع<span>ب</span></div>
+        <div class="about-copy">
+          <p data-i18n="about_text">أنا عبدالكريم بصل، صانع محتوى أشارك من خلال منصاتي مقاطع ورسائل وتذكيرات هادفة، وأسعى إلى نشر الكلمة الطيبة والمعلومة النافعة بأسلوب واضح وقريب من القلب.</p>
+          <div class="about-signature">Abdlkarim Bassal</div>
+        </div>
+      </div>
     </section>
 
-    <section id="content" class="section-wrap content-section">
+    <section class="content-section" id="content">
+      <div class="section-shell">
+        <div class="section-heading heading-row">
+          <div><span class="section-kicker" data-i18n="content_kicker">ماذا أشارك؟</span><h2 data-i18n="content_title">مساحات <em>للفائدة.</em></h2></div>
+          <p data-i18n="content_intro">اختر القسم الذي يهمّك وتابع جديد المحتوى عبر منصاتي.</p>
+        </div>
+        <div class="content-cards">
+          <article class="content-card"><div class="card-number">01</div><div class="card-icon">✧</div><h3 data-i18n="card1_title">تذكيرات إيمانية</h3><p data-i18n="card1_text">رسائل قصيرة تذكّر بالخير وتقرّب المعنى إلى القلب.</p><a href="https://youtube.com/@abdlkarim.bassal" target="_blank" rel="noopener" data-i18n="watch">شاهد المحتوى <span>↗</span></a></article>
+          <article class="content-card featured"><div class="card-number">02</div><div class="card-icon">◈</div><h3 data-i18n="card2_title">مقاطع ورسائل</h3><p data-i18n="card2_text">مقاطع مختارة وأفكار هادفة قابلة للمشاركة.</p><a href="https://tiktok.com/@abdlkarim.bassal" target="_blank" rel="noopener" data-i18n="watch">شاهد المحتوى <span>↗</span></a></article>
+          <article class="content-card"><div class="card-number">03</div><div class="card-icon">⌁</div><h3 data-i18n="card3_title">معلومة نافعة</h3><p data-i18n="card3_text">محتوى يهدف إلى توضيح المعلومة ونشر الوعي.</p><a href="https://instagram.com/abdlkarim_bassal" target="_blank" rel="noopener" data-i18n="watch">شاهد المحتوى <span>↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell social-section" id="social">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="latest">آخر المنشورات</p>
-        <h2 data-i18n="contentTitle">المحتوى</h2>
+        <span class="section-kicker" data-i18n="social_kicker">ابقَ على تواصل</span>
+        <h2 data-i18n="social_title">تابعني عبر <em>منصاتي.</em></h2>
+        <p data-i18n="social_text">يسعدني وجودك ومتابعتك للمحتوى الجديد.</p>
       </div>
-      <div id="postsGrid" class="posts-grid">
-        <div class="empty-state" data-i18n="loading">جارٍ تحميل المحتوى...</div>
+      <div class="social-grid">
+        <a class="social-link" href="https://youtube.com/@abdlkarim.bassal" target="_blank" rel="noopener"><span class="social-icon youtube">▶</span><span>YouTube</span><b>↗</b></a>
+        <a class="social-link" href="https://instagram.com/abdlkarim_bassal" target="_blank" rel="noopener"><span class="social-icon instagram">◎</span><span>Instagram</span><b>↗</b></a>
+        <a class="social-link" href="https://tiktok.com/@abdlkarim.bassal" target="_blank" rel="noopener"><span class="social-icon tiktok">♪</span><span>TikTok</span><b>↗</b></a>
+        <a class="social-link" href="https://facebook.com/abdlkarim.bassal" target="_blank" rel="noopener"><span class="social-icon facebook">f</span><span>Facebook</span><b>↗</b></a>
+        <a class="social-link" href="https://snapchat.com/add/abdlkarimbassal" target="_blank" rel="noopener"><span class="social-icon snapchat">◉</span><span>Snapchat</span><b>↗</b></a>
+        <a class="social-link" href="https://linktr.ee/Abdlkarim.Bassal" target="_blank" rel="noopener"><span class="social-icon linktree">⌘</span><span>Linktree</span><b>↗</b></a>
       </div>
     </section>
 
-    <section id="contact" class="section-wrap contact-section">
-      <div>
-        <p class="eyebrow" data-i18n="stayConnected">ابقَ على تواصل</p>
-        <h2 data-i18n="contactTitle">تابعني على منصات التواصل</h2>
-      </div>
-      <div class="social-links">
-        <a href="https://youtube.com/@abdlkarim.bassal" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg><span>YouTube</span></a>
-        <a href="https://instagram.com/abdlkarim_bassal" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3.1a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5.1-3.1a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg><span>Instagram</span></a>
-        <a href="https://tiktok.com/@abdlkarim.bassal" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.2a5.8 5.8 0 0 1-3.7-4.9V1h-3.7v15.1a3.1 3.1 0 1 1-2.7-3.1v-3.8a7 7 0 1 0 6.4 7V8.5a9.5 9.5 0 0 0 5.5 1.8V6.6a5.8 5.8 0 0 1-1.8-.4Z"/></svg><span>TikTok</span></a>
-        <a href="https://facebook.com/abdlkarim.bassal" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.8h3l.5-3.4h-3.5V7.6c0-1 .3-1.7 1.8-1.7h1.9v-3A25 25 0 0 0 14.4 2c-2.8 0-4.7 1.7-4.7 4.9v2.9H6.5v3.4h3.2V22h3.8Z"/></svg><span>Facebook</span></a>
-        <a href="https://snapchat.com/add/abdlkarimbassal" target="_blank" rel="noopener noreferrer" aria-label="Snapchat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.1c-2.5 0-4.1 1.8-4.1 4.5 0 .9.1 1.8.2 2.6-.4.3-1 .4-1.6.1-.4-.2-.8-.1-1 .2-.2.4 0 .8.5 1 .8.4 1.6.4 2.3.2-.3 1.3-1.1 2.5-2.5 3.3-.7.4-1.5.6-2.2.7-.5.1-.7.5-.5.9.2.5 1 .7 1.8.8.6.1 1 .4 1.2.9.2.5.7.7 1.3.6.6-.1 1.1-.1 1.7.3.8.5 1.6 1 2.9 1s2.1-.5 2.9-1c.6-.4 1.1-.4 1.7-.3.6.1 1.1-.1 1.3-.6.2-.5.6-.8 1.2-.9.8-.1 1.6-.3 1.8-.8.2-.4 0-.8-.5-.9-.7-.1-1.5-.3-2.2-.7-1.4-.8-2.2-2-2.5-3.3.7.2 1.5.2 2.3-.2.5-.2.7-.6.5-1-.2-.3-.6-.4-1-.2-.6.3-1.2.2-1.6-.1.1-.8.2-1.7.2-2.6 0-2.7-1.6-4.5-4.1-4.5Z"/></svg><span>Snapchat</span></a>
-        <a href="https://linktr.ee/Abdlkarim.Bassal" target="_blank" rel="noopener noreferrer" aria-label="Linktree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v7.1l5-5 1.4 1.4-5 5H22v2h-7.6l5 5-1.4 1.4-5-5V22h-2v-7.1l-5 5-1.4-1.4 5-5H2v-2h7.6l-5-5L6 5.5l5 5V2Z"/></svg><span>Linktree</span></a>
+    <section class="contact-section" id="contact">
+      <div class="section-shell contact-inner">
+        <div><span class="section-kicker" data-i18n="contact_kicker">كلمة أو استفسار؟</span><h2 data-i18n="contact_title">يسعدني <em>تواصلك.</em></h2><p data-i18n="contact_text">يمكنك مراسلتي أو الوصول إلى جميع حساباتي من خلال الروابط الرسمية.</p></div>
+        <a class="button button-gold" href="https://linktr.ee/Abdlkarim.Bassal" target="_blank" rel="noopener" data-i18n="contact_button">كل روابط التواصل <span>↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>© <span id="currentYear"></span> Abdlkarim Bassal</span>
-    <span data-i18n="rights">جميع الحقوق محفوظة</span>
+    <div class="section-shell footer-inner">
+      <a class="footer-brand" href="#home"><img src="assets/logo.jpeg" alt=""><span>Abdlkarim Bassal</span></a>
+      <span data-i18n="copyright">© 2026 عبدالكريم بصل. جميع الحقوق محفوظة.</span>
+      <a href="#home" class="back-top" data-i18n="back_top">العودة للأعلى ↑</a>
+    </div>
   </footer>
-
-  <div id="adminModal" class="modal" aria-hidden="true">
-    <div class="modal-backdrop" data-close-modal></div>
-    <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminHeading">
-      <button id="adminCloseButton" class="close-button" type="button" aria-label="Close">×</button>
-      <h2 id="adminHeading" data-i18n="admin">لوحة التحكم</h2>
-      <div id="loginArea">
-        <p class="panel-note" data-i18n="loginNote">سجّل الدخول بحساب المشرف في Supabase.</p>
-        <form id="loginForm" class="admin-form">
-          <label><span data-i18n="email">البريد الإلكتروني</span><input id="adminEmail" type="email" autocomplete="username" required></label>
-          <label><span data-i18n="password">كلمة المرور</span><input id="adminPassword" type="password" autocomplete="current-password" required></label>
-          <button class="primary-button" type="submit" data-i18n="login">تسجيل الدخول</button>
-        </form>
-      </div>
-      <div id="editorArea" hidden>
-        <div class="editor-top"><p data-i18n="signedIn">تم تسجيل الدخول</p><button id="logoutButton" class="text-button" type="button" data-i18n="logout">تسجيل الخروج</button></div>
-        <form id="postForm" class="admin-form">
-          <input id="postId" type="hidden">
-          <label><span data-i18n="postTitleLabel">عنوان المنشور</span><input id="postTitle" type="text" required maxlength="160"></label>
-          <label><span data-i18n="postDescription">وصف مختصر</span><textarea id="postDescription" rows="3" maxlength="700"></textarea></label>
-          <label><span data-i18n="postUrl">رابط المحتوى (اختياري)</span><input id="postUrl" type="url" placeholder="https://"></label>
-          <label><span data-i18n="postType">نوع المحتوى</span>
-            <select id="postType"><option value="video" data-i18n="video">فيديو</option><option value="article" data-i18n="article">مقال</option><option value="link" data-i18n="link">رابط</option></select>
-          </label>
-          <div class="form-actions">
-            <button class="primary-button" type="submit" data-i18n="savePost">حفظ المنشور</button>
-            <button id="cancelEditButton" class="secondary-button" type="button" data-i18n="cancel">إلغاء</button>
-          </div>
-        </form>
-        <p id="adminMessage" class="status-message" role="status"></p>
-        <h3 data-i18n="managePosts">إدارة المنشورات</h3>
-        <div id="adminPosts" class="admin-posts"></div>
-      </div>
-    </section>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
 </body>
 </html>
