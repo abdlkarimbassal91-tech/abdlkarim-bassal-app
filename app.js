@@ -8,7 +8,21 @@ let lang="ar", posts=[], editingId=null, supabase=null, session=null;
 function tr(k){return translations[lang][k]||translations.ar[k]||k}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function message(s,err=false){$("#authMessage").textContent=s;$("#authMessage").style.color=err?"#ffaaaa":"#b9d6b7"}
-function setLang(v){lang=v;document.documentElement.lang=v;document.body.dir=v==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{if(!el.querySelector("input,textarea,select,button"))el.textContent=tr(el.dataset.i)});$("#postType").innerHTML=`<option value="video">${tr("video")}</option><option value="reminder">${tr("reminder")}</option><option value="post">${tr("post")}</option>`;render()}
+function setLang(v){
+ if(!translations[v])v="ar";
+ lang=v;
+ document.documentElement.lang=v;
+ document.documentElement.dir=v==="ar"?"rtl":"ltr";
+ document.body.dir=v==="ar"?"rtl":"ltr";
+ $("#lang").value=v;
+ try{localStorage.setItem("abdlkarim-language",v)}catch(e){}
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;
+  if(!el.querySelector("input,textarea,select,button"))el.textContent=tr(key);
+ });
+ $("#postType").innerHTML=`<option value="video">${tr("video")}</option><option value="reminder">${tr("reminder")}</option><option value="post">${tr("post")}</option>`;
+ render();
+}
 function render(){
  const box=$("#posts"),admin=$("#adminPosts");box.innerHTML="";admin.innerHTML="";$("#empty").style.display=posts.length?"none":"block";
  posts.forEach(p=>{let article=document.createElement("article");article.className="post";article.innerHTML=`<span class="tag">${safe(tr(p.content_type||p.type))}</span><h3>${safe(p.title)}</h3><p>${safe(p.description||p.desc||"")}</p>${p.url?`<a href="${safe(p.url)}" target="_blank" rel="noopener">${tr("open")} ↗</a>`:""}`;box.append(article);
@@ -26,12 +40,17 @@ $("#lang").addEventListener("change",e=>setLang(e.target.value));
 $("#adminOpen").onclick=()=>{$("#adminModal").classList.add("show");$("#adminModal").setAttribute("aria-hidden","false")};
 $("#adminClose").onclick=()=>{$("#adminModal").classList.remove("show");$("#adminModal").setAttribute("aria-hidden","true")};
 $("#adminModal").onclick=e=>{if(e.target.id==="adminModal")$("#adminClose").click()};
-$("#menuBtn").onclick=()=>$("#nav").classList.toggle("open");
-$("#nav").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
+const menuBtn=$("#menuBtn"),nav=$("#nav");
+function closeMenu(){nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}
+menuBtn.addEventListener("click",()=>{const opened=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(opened))});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+window.addEventListener("resize",()=>{if(window.innerWidth>700)closeMenu()});
 $("#loginForm").onsubmit=login;$("#logoutBtn").onclick=logout;
 $("#postForm").onsubmit=async e=>{e.preventDefault();if(!session){message(tr("needLogin"),true);return}let url=$("#postUrl").value.trim();if(url&&!/^https?:\/\//i.test(url)){message(tr("badUrl"),true);return}const payload={title:$("#postTitle").value.trim(),description:$("#postDesc").value.trim(),url,content_type:$("#postType").value};let result;if(editingId)result=await supabase.from("posts").update(payload).eq("id",editingId);else result=await supabase.from("posts").insert(payload);if(result.error){message(result.error.message,true);return}editingId=null;e.target.reset();$("#postForm").querySelector("button[type=submit]").textContent=tr("publish");message(tr("saved"));await loadPosts()};
 $("#exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(posts,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="abdlkarim-posts-backup.json";a.click();URL.revokeObjectURL(a.href)};
-$("#year").textContent=new Date().getFullYear();setLang("ar");
+$("#year").textContent=new Date().getFullYear();
+let initialLang="ar";try{const saved=localStorage.getItem("abdlkarim-language");if(translations[saved])initialLang=saved}catch(e){}
+setLang(initialLang);
 const cfg=window.APP_CONFIG||{};
 if(window.supabase&&cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("PASTE_")&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.includes("PASTE_")){
  supabase=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
